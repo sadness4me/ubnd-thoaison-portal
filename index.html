@@ -1,103 +1,125 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <!-- ==========================================
-         KHỐI 1: CẤU HÌNH CƠ BẢN (META & TITLE)
-         ========================================== -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Tiêu đề hiển thị trên tab trình duyệt -->
     <title>Cổng Thông tin Điện tử - UBND Xã Thoại Sơn</title>
-
-    <!-- ==========================================
-         KHỐI 2: NHÚNG THƯ VIỆN GIAO DIỆN (CSS)
-         ========================================== -->
-    <!-- Nhúng Bootstrap 5 qua CDN để dùng sẵn các class dàn trang, nút bấm -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- CSS Tùy chỉnh (Ghi đè hoặc thêm mới phong cách riêng) -->
     <style>
-        /* Màu xanh dương đậm chuẩn mực của cơ quan nhà nước */
         .bg-gov { background-color: #003399; }
         .text-gov { color: #003399; }
+        /* Hiệu ứng hover cho thẻ tin tức */
+        .card-news:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.1); transform: translateY(-2px); transition: 0.3s; }
     </style>
 </head>
 <body>
 
-    <!-- ==========================================
-         KHỐI 3: THANH ĐIỀU HƯỚNG & MENU (HEADER)
-         ========================================== -->
-    <!-- navbar-dark bg-gov: Chữ trắng, nền xanh dương -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-gov">
         <div class="container">
-            <!-- Tên cơ quan (Có thể thay bằng thẻ <img> để chèn Logo sau này) -->
-            <a class="navbar-brand text-uppercase fw-bold" href="#">
-                UBND Xã Thoại Sơn
-            </a>
-            
-            <!-- Nút bấm (Hamburger) hiển thị khi xem trên điện thoại -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-toggle="target" data-bs-target="#navbarNav">
+            <a class="navbar-brand text-uppercase fw-bold" href="#">UBND Xã Thoại Sơn</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            
-            <!-- Danh sách các mục Menu -->
             <div class="collapse navbar-collapse" id="navbarNav">
-                <!-- ms-auto: Đẩy menu về góc bên phải -->
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link active" href="#">Trang chủ</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">Giới thiệu</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">Tin tức - Sự kiện</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">Cải cách hành chính</a></li>
-                    <!-- Liên kết nổi bật tới hệ thống tra cứu nội bộ -->
                     <li class="nav-item"><a class="nav-link text-warning fw-bold" href="#">HỆ THỐNG PHÁP LÝ TCCB</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- ==========================================
-         KHỐI 4: NỘI DUNG CHÍNH (MAIN CONTENT)
-         ========================================== -->
-    <!-- container: Giữ nội dung nằm gọn ở giữa màn hình -->
-    <!-- mt-4: Margin Top 4 (Cách thanh menu một khoảng) -->
     <div class="container mt-4">
-        <!-- row: Chia dòng để dàn cột -->
         <div class="row">
-            
-            <!-- 4.1. Cột nội dung bên trái (Chiếm 8/12 phần màn hình trên Desktop) -->
             <div class="col-md-8">
-                <!-- Banner chào mừng (Hero Section) -->
                 <div class="p-5 mb-4 bg-light rounded-3 border">
                     <h2 class="text-gov">Chào mừng đến với Cổng thông tin điện tử Xã Thoại Sơn</h2>
-                    <p class="fs-5">Hệ thống đang trong quá trình xây dựng và hoàn thiện bản thử nghiệm. Cập nhật thông tin nhanh chóng, minh bạch và hiệu quả.</p>
-                    <button class="btn btn-primary btn-lg bg-gov" type="button">Xem tin nổi bật</button>
+                    <p class="fs-5">Hệ thống đang trong quá trình xây dựng. Cập nhật thông tin nhanh chóng, minh bạch và hiệu quả.</p>
+                    <button class="btn btn-primary btn-lg bg-gov" type="button">Gửi phản ánh kiến nghị</button>
                 </div>
             </div>
-
-            <!-- 4.2. Cột tiện ích bên phải - Sidebar (Chiếm 4/12 phần màn hình) -->
             <div class="col-md-4">
-                <!-- Khối hiển thị thông báo khẩn cấp hoặc liên kết nhanh -->
-                <div class="card border-primary mb-3">
+                <div class="card border-primary mb-3 h-100">
                     <div class="card-header bg-gov text-white fw-bold">Thông báo khẩn</div>
                     <div class="card-body text-primary">
                         <p class="card-text">- Đẩy mạnh triển khai dịch vụ công trực tuyến.</p>
                         <p class="card-text">- Hướng dẫn cài đặt ứng dụng VNeID.</p>
-                        <!-- Sau này có thể dùng JavaScript để đổ dữ liệu tự động vào khu vực này -->
                     </div>
                 </div>
             </div>
-
         </div>
-    </div>
 
-    <!-- ==========================================
-         KHỐI 5: NHÚNG THƯ VIỆN KỊCH BẢN (JAVASCRIPT)
-         ========================================== -->
-    <!-- Script của Bootstrap hỗ trợ các tính năng như xổ menu trên điện thoại, popup... -->
+        <h4 class="text-gov fw-bold border-bottom pb-2 mt-4">TIN TỨC - SỰ KIỆN</h4>
+        <div class="row mt-3">
+            <div class="col-md-4 mb-3">
+                <div class="card card-news h-100">
+                    <img src="https://via.placeholder.com/400x200" class="card-img-top" alt="Tin tức 1">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Hội nghị Viên chức, người lao động năm 2026</h6>
+                        <p class="card-text text-muted small">Cập nhật lúc: 15/05/2026</p>
+                        <p class="card-text" style="font-size: 0.9rem;">Tổng kết công tác thi đua khen thưởng và đề ra phương hướng nhiệm vụ cho giai đoạn mới...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card card-news h-100">
+                    <img src="https://via.placeholder.com/400x200" class="card-img-top" alt="Tin tức 2">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Triển khai lấy ý kiến cử tri về các đề án sáp nhập</h6>
+                        <p class="card-text text-muted small">Cập nhật lúc: 12/05/2026</p>
+                        <p class="card-text" style="font-size: 0.9rem;">UBND Xã tổ chức lấy ý kiến rộng rãi để đảm bảo tính dân chủ, công khai, minh bạch...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card card-news h-100">
+                    <img src="https://via.placeholder.com/400x200" class="card-img-top" alt="Tin tức 3">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Ra quân dọn dẹp vệ sinh môi trường nông thôn mới</h6>
+                        <p class="card-text text-muted small">Cập nhật lúc: 10/05/2026</p>
+                        <p class="card-text" style="font-size: 0.9rem;">Phát động phong trào toàn dân chung tay bảo vệ môi trường, xây dựng cảnh quan xanh sạch đẹp...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="text-gov fw-bold border-bottom pb-2 mt-4">DỊCH VỤ CÔNG & TIỆN ÍCH</h4>
+        <div class="row mt-3 mb-5">
+            <div class="col-md-3 col-6 mb-3">
+                <a href="#" class="btn btn-outline-primary w-100 py-3 fw-bold">Tra cứu thủ tục</a>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <a href="#" class="btn btn-outline-primary w-100 py-3 fw-bold">Nộp hồ sơ trực tuyến</a>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <a href="#" class="btn btn-outline-primary w-100 py-3 fw-bold">Hỏi đáp pháp luật</a>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <a href="#" class="btn btn-warning text-dark w-100 py-3 fw-bold">Truy cập HTPL TCCB</a>
+            </div>
+        </div>
+    </div> <footer class="bg-gov text-white pt-4 pb-2 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h5 class="text-uppercase fw-bold">Ủy ban Nhân dân Xã Thoại Sơn</h5>
+                    <p class="mb-1">Cơ quan chủ quản: Ủy ban Nhân dân Tỉnh An Giang</p>
+                    <p class="mb-1">Địa chỉ: Xã Thoại Sơn, Tỉnh An Giang</p>
+                    <p class="mb-1">Điện thoại: (0296) 3xxx xxx</p>
+                    <p class="mb-1">Email: contact@thoaison.gov.vn</p>
+                </div>
+                <div class="col-md-6 mb-3 text-md-end">
+                    <h5 class="fw-bold">Hỗ trợ kỹ thuật</h5>
+                    <p class="mb-1">Bộ phận Văn thư - Lưu trữ</p>
+                    <p class="mb-0 mt-3">&copy; 2026 Bản quyền thuộc về UBND Xã Thoại Sơn.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Vị trí để nhúng file script.js của riêng mình sau này -->
-    <!-- <script src="script.js"></script> -->
-
 </body>
 </html>
